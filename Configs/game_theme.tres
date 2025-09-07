@@ -1,0 +1,10 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://dwgvqmtcrndte"]
+
+[ext_resource type="FontFile" uid="uid://c0r3qa2htvwec" path="res://Assets/Fonts/1980v23P04.ttf" id="1_cx1d5"]
+
+[resource]
+default_font = ExtResource("1_cx1d5")
+MarginContainer/constants/margin_bottom = 20
+MarginContainer/constants/margin_left = 20
+MarginContainer/constants/margin_right = 20
+MarginContainer/constants/margin_top = 20

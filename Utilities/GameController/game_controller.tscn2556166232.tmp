@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://45dxgvpy2583"]
+
+[ext_resource type="Script" uid="uid://bisjc6y45w4uc" path="res://Scenes/GameController/game_controller.gd" id="1_ep2wg"]
+[ext_resource type="PackedScene" uid="uid://bc3bswi87lul2" path="res://Menus/start_menu.tscn" id="2_eu6y0"]
+
+[node name="GameController" type="Node" node_paths=PackedStringArray("world", "gui")]
+script = ExtResource("1_ep2wg")
+world = NodePath("World")
+gui = NodePath("GUI")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="GUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartMenu" parent="GUI" instance=ExtResource("2_eu6y0")]
+layout_mode = 1

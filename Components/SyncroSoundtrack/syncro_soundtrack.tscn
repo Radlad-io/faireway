@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://iko71q8g72ca"]
+
+[ext_resource type="AudioStream" uid="uid://m07oqf25ag7e" path="res://Assets/Sounds/Music/SoundtrackStart/track_1.wav" id="1_jdcpm"]
+[ext_resource type="AudioStream" uid="uid://byja4p3n47ehy" path="res://Assets/Sounds/Music/SoundtrackStart/track_2.wav" id="2_rg76q"]
+[ext_resource type="AudioStream" uid="uid://ytn8sowr0cf5" path="res://Assets/Sounds/Music/SoundtrackStart/track_3.wav" id="3_ocq0l"]
+[ext_resource type="AudioStream" uid="uid://cc33588kicf5u" path="res://Assets/Sounds/Music/SoundtrackStart/track_4.wav" id="4_sitnv"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_5vlce"]
+stream_count = 4
+stream_0/stream = ExtResource("1_jdcpm")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_rg76q")
+stream_1/volume = -60.0
+stream_2/stream = ExtResource("3_ocq0l")
+stream_2/volume = -60.0
+stream_3/stream = ExtResource("4_sitnv")
+stream_3/volume = -60.0
+
+[sub_resource type="GDScript" id="GDScript_7ud62"]
+script/source = "extends AudioStreamPlayer2D
+"
+
+[node name="SyncroSoundtrack" type="AudioStreamPlayer2D"]
+stream = SubResource("AudioStreamSynchronized_5vlce")
+autoplay = true
+bus = &"Music"
+script = SubResource("GDScript_7ud62")

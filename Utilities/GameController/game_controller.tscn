@@ -1,0 +1,43 @@
+[gd_scene load_steps=10 format=3 uid="uid://45dxgvpy2583"]
+
+[ext_resource type="Script" uid="uid://bisjc6y45w4uc" path="res://Utilities/GameController/game_controller.gd" id="1_ep2wg"]
+[ext_resource type="Script" uid="uid://blvsi6h371f6d" path="res://Utilities/GameController/scene_controller.gd" id="2_jktuj"]
+[ext_resource type="Script" uid="uid://70tkmpyou5o7" path="res://Utilities/GameController/music_controller.gd" id="3_qnqdt"]
+[ext_resource type="PackedScene" uid="uid://dkqq5gxu07tlh" path="res://Scenes/Splash/splash_screen_scene.tscn" id="4_g6ftq"]
+[ext_resource type="AudioStream" uid="uid://bshxcw1rxaufh" path="res://Assets/Sounds/Music/SoundtrackStart/track_1.ogg" id="5_uagcv"]
+[ext_resource type="AudioStream" uid="uid://butqoj1glqjeq" path="res://Assets/Sounds/Music/SoundtrackStart/track_2.ogg" id="6_1chhp"]
+[ext_resource type="AudioStream" uid="uid://di4gerdoyrw6x" path="res://Assets/Sounds/Music/SoundtrackStart/track_3.ogg" id="7_gryoa"]
+[ext_resource type="AudioStream" uid="uid://w10ir8s3slkw" path="res://Assets/Sounds/Music/SoundtrackStart/track_4.ogg" id="8_nfhr3"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_eb26q"]
+stream_count = 4
+stream_0/stream = ExtResource("5_uagcv")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("6_1chhp")
+stream_1/volume = -60.0
+stream_2/stream = ExtResource("7_gryoa")
+stream_2/volume = -60.0
+stream_3/stream = ExtResource("8_nfhr3")
+stream_3/volume = -60.0
+
+[node name="GameController" type="Node"]
+script = ExtResource("1_ep2wg")
+
+[node name="SceneController" type="Node" parent="." node_paths=PackedStringArray("world", "gui") groups=["SceneChangers"]]
+script = ExtResource("2_jktuj")
+world = NodePath("../World")
+gui = NodePath("../GUI")
+
+[node name="MusicController" type="Node" parent="."]
+script = ExtResource("3_qnqdt")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MusicController"]
+stream = SubResource("AudioStreamSynchronized_eb26q")
+autoplay = true
+bus = &"Music"
+
+[node name="GUI" type="CanvasLayer" parent="."]
+
+[node name="SplashScreenScene" parent="GUI" instance=ExtResource("4_g6ftq")]
+
+[node name="World" type="Node2D" parent="."]

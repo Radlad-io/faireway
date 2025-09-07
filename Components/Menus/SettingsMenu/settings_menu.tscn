@@ -1,0 +1,439 @@
+[gd_scene load_steps=8 format=3 uid="uid://bwigtg2v63dw6"]
+
+[ext_resource type="Script" uid="uid://c3e1oliuq16w1" path="res://Components/Menus/SettingsMenu/settings_menu_controller.gd" id="1_eou7x"]
+[ext_resource type="Theme" uid="uid://dwgvqmtcrndte" path="res://Configs/game_theme.tres" id="2_0hxq5"]
+[ext_resource type="Script" uid="uid://bys1exf0qhxqq" path="res://Components/Menus/SettingsMenu/version_text.gd" id="3_5cohu"]
+[ext_resource type="PackedScene" uid="uid://crxcshmbxc5uy" path="res://Components/Menus/SettingsMenu/input_mapping_button.tscn" id="3_20c0j"]
+[ext_resource type="Script" uid="uid://cxaxoxdiu8wjl" path="res://Components/Menus/SettingsMenu/commit_text.gd" id="4_wtyaf"]
+[ext_resource type="Script" uid="uid://bda4nbul3cwb8" path="res://Components/Menus/SettingsMenu/build_text.gd" id="5_jm0x2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20c0j"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+
+[node name="SettingsMenu" type="Control"]
+z_index = 200
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eou7x")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_20c0j")
+
+[node name="ColorRect" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.0666667)
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TabContainer" type="TabContainer" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(500, 350)
+layout_mode = 2
+current_tab = 3
+
+[node name="Graphics" type="Control" parent="Panel/CenterContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ColorRect" type="ColorRect" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.125911, 0.125911, 0.125911, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_0hxq5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics/MarginContainer2"]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics/MarginContainer2/VBoxContainer/HSplitContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Window"
+
+[node name="WindowOptionsButton" type="OptionButton" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics/MarginContainer2/VBoxContainer/HSplitContainer"]
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Minimized"
+popup/item_1/id = 1
+popup/item_2/text = "Maximized"
+popup/item_2/id = 2
+popup/item_3/text = "Borderless"
+popup/item_3/id = 3
+popup/item_4/text = "Fullscreen"
+popup/item_4/id = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Controls" type="Control" parent="Panel/CenterContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Controls"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Controls/MarginContainer"]
+layout_mode = 2
+
+[node name="ActionList" type="VBoxContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Controls/MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="InputMappingButton" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Controls/MarginContainer/ScrollContainer/ActionList" instance=ExtResource("3_20c0j")]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Controls"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -61.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ResetInputsButton" type="Button" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Controls/MarginContainer2"]
+layout_mode = 2
+focus_mode = 0
+text = "Reset to Default"
+
+[node name="Audio" type="Control" parent="Panel/CenterContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="ColorRect3" type="ColorRect" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.125911, 0.125911, 0.125911, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_0hxq5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer"]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.0
+value = 1.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer2"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer2"]
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.0
+value = 0.2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer3" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer3"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer3"]
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.0
+value = 0.8
+
+[node name="MarginContainer3" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer4" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer4"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Ambient"
+
+[node name="AmbientSlider" type="HSlider" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer4"]
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.0
+value = 0.8
+
+[node name="MarginContainer4" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer5" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer5"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "UI"
+
+[node name="UISlider" type="HSlider" parent="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer5"]
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.0
+value = 0.8
+
+[node name="About" type="Control" parent="Panel/CenterContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="ColorRect4" type="ColorRect" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.125911, 0.125911, 0.125911, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer"]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VersionLabel" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Version"
+
+[node name="VersionText" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer"]
+layout_mode = 2
+text = "Version"
+script = ExtResource("3_5cohu")
+
+[node name="MarginContainer5" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CommitLabel" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Commit"
+
+[node name="CommitText" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer2"]
+layout_mode = 2
+text = "Commit"
+script = ExtResource("4_wtyaf")
+
+[node name="MarginContainer6" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer3" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BuildLabel" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer3"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Build"
+
+[node name="BuildText" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer3"]
+layout_mode = 2
+text = "Build"
+script = ExtResource("5_jm0x2")
+
+[node name="MarginContainer7" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer4" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AuthorLabel" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer4"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Author"
+
+[node name="AuthorText" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer4"]
+layout_mode = 2
+text = "Kevin Merinsky"
+
+[node name="MarginContainer8" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HSplitContainer5" type="HSplitContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ThanksLabel" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer5"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Special Thanks"
+
+[node name="ThanksText" type="Label" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer/HSplitContainer5"]
+layout_mode = 2
+text = "John Doe
+Jane Doe
+Other People..."
+
+[node name="MarginContainer9" type="MarginContainer" parent="Panel/CenterContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="BackButton" type="Button" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[connection signal="item_selected" from="Panel/CenterContainer/VBoxContainer/TabContainer/Graphics/MarginContainer2/VBoxContainer/HSplitContainer/WindowOptionsButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/TabContainer/Controls/MarginContainer2/ResetInputsButton" to="." method="_on_reset_inputs_button_pressed"]
+[connection signal="value_changed" from="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer/MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer2/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer3/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="value_changed" from="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer4/AmbientSlider" to="." method="_on_ambient_slider_value_changed"]
+[connection signal="value_changed" from="Panel/CenterContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/HSplitContainer5/UISlider" to="." method="_on_ui_slider_value_changed"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

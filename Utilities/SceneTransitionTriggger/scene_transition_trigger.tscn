@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1etusy18hp3p"]
+
+[ext_resource type="Script" uid="uid://cg3dqd28lb23s" path="res://Utilities/SceneTransitionTriggger/scene_transition_trigger.gd" id="1_lidcg"]
+
+[node name="SceneTransport" type="Area2D"]
+script = ExtResource("1_lidcg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

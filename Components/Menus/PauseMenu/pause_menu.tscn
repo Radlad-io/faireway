@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="uid://bks667p0cvudt"]
+
+[ext_resource type="Script" uid="uid://c4hy5vtuh82ar" path="res://Components/Menus/PauseMenu/pause_menu.gd" id="1_k68it"]
+[ext_resource type="PackedScene" uid="uid://bwigtg2v63dw6" path="res://Components/Menus/SettingsMenu/settings_menu.tscn" id="2_6r6qa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6r6qa"]
+bg_color = Color(0.165656, 0.165656, 0.165656, 1)
+
+[node name="PauseMenu" type="Control" node_paths=PackedStringArray("settings_menu")]
+visible = false
+custom_minimum_size = Vector2(5.33, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k68it")
+settings_menu = NodePath("SettingsMenu")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6r6qa")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -69.0
+offset_right = 150.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "paused"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "back"
+
+[node name="SettingsButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "settings"
+
+[node name="ExitButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "exit"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("2_6r6qa")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Panel/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

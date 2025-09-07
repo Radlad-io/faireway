@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://ocl4u4vq7enj"]
+
+[ext_resource type="Script" uid="uid://bkh330kdgm7in" path="res://Components/PointOfInterest/point_of_interest.gd" id="1_gcd2q"]
+[ext_resource type="Texture2D" uid="uid://b4s4utwv4dwxf" path="res://Components/PointOfInterest/Art/skull.png" id="2_gcd2q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gcd2q"]
+radius = 16.002
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gcd2q"]
+size = Vector2(48, 40)
+
+[node name="PointOfInterest" type="Area2D"]
+script = ExtResource("1_gcd2q")
+
+[node name="Entrance" type="CollisionShape2D" parent="." groups=["SceneChangers"]]
+visible = false
+position = Vector2(0, 30)
+shape = SubResource("CircleShape2D_gcd2q")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("2_gcd2q")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_gcd2q")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
