@@ -3,6 +3,7 @@ extends Node
 @export var initial_state: State
 
 var current_state : State
+var next_state: State
 var states : Dictionary = {}
 
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	if initial_state:
 		initial_state.enter()
 		current_state = initial_state
+		next_state = initial_state
 
 func _process(delta: float) -> void:
 	if current_state:
@@ -33,3 +35,28 @@ func on_child_transitioned(new_state_name) -> void:
 		current_state.exit()
 	current_state = new_state
 	new_state.enter()
+	
+
+var last_direction
+func _input(event: InputEvent) -> void:
+	var new_direction = Input.get_vector("left","right","up","down")
+	if new_direction != last_direction:
+		next_state = states["walkstate"]
+		
+	if Input.is_action_just_pressed("engage"):
+		next_state = states["shootstate"]
+	
+	match next_state.name:
+		"ShootState":
+			current_state.transitioned.emit("ShootState")
+		"WalkState":
+			current_state.transitioned.emit("WalkState")
+		_:
+			current_state.transitioned.emit("IdleState")
+
+	#if  new_direction != Vector2(0.0,0.0):
+		#current_state.transitioned.emit("WalkState")
+	#else:
+		#current_state.transitioned.emit("IdleState")
+	#
+	#last_direction = new_direction

@@ -28,7 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.0962047, 0.0962048, 0.0962047, 1)
+color = Color(0.0901961, 0.137255, 0.0705882, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="Panel"]
 layout_mode = 1
@@ -76,35 +76,40 @@ text = "Settings"
 layout_mode = 2
 text = "Exit"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -13.0
+offset_top = -53.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
 alignment = 1
 
-[node name="VersionLabel" type="Label" parent="Panel/HBoxContainer"]
+[node name="VersionLabel" type="Label" parent="Panel/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_colors/font_color = Color(0.662452, 0.662452, 0.662452, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 0.196078)
 horizontal_alignment = 2
 vertical_alignment = 2
 script = ExtResource("2_bkshl")
 
-[node name="HashLabel" type="Label" parent="Panel/HBoxContainer"]
+[node name="HashLabel" type="Label" parent="Panel/MarginContainer/HBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.662745, 0.662745, 0.662745, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 0.196078)
 vertical_alignment = 2
 script = ExtResource("3_odfvj")
 
-[connection signal="build_data_receieved" from="." to="Panel/HBoxContainer/VersionLabel" method="_on_start_menu_build_data_receieved"]
-[connection signal="commit_data_receieved" from="." to="Panel/HBoxContainer/HashLabel" method="_on_start_menu_commit_data_receieved"]
-[connection signal="version_data_receieved" from="." to="Panel/HBoxContainer/VersionLabel" method="_on_start_menu_version_data_receieved"]
+[connection signal="build_data_receieved" from="." to="Panel/MarginContainer/HBoxContainer/VersionLabel" method="_on_start_menu_build_data_receieved"]
+[connection signal="commit_data_receieved" from="." to="Panel/MarginContainer/HBoxContainer/HashLabel" method="_on_start_menu_commit_data_receieved"]
+[connection signal="version_data_receieved" from="." to="Panel/MarginContainer/HBoxContainer/VersionLabel" method="_on_start_menu_version_data_receieved"]
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/VBoxContainer/MarginContainer2/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/VBoxContainer/MarginContainer2/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/VBoxContainer/MarginContainer2/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

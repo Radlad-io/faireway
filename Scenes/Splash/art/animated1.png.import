@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgyd844hnwivr"
-path="res://.godot/imported/radlad_logo_sm.png-13b8666df562ca0a5c5c3dd8fa311d2d.ctex"
+uid="uid://cgarkawpn7fhl"
+path="res://.godot/imported/animated1.png-207ba48043358a3fa25c47dd73580589.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Splash/art/radlad_logo_sm.png"
-dest_files=["res://.godot/imported/radlad_logo_sm.png-13b8666df562ca0a5c5c3dd8fa311d2d.ctex"]
+source_file="res://Scenes/Splash/art/animated1.png"
+dest_files=["res://.godot/imported/animated1.png-207ba48043358a3fa25c47dd73580589.ctex"]
 
 [params]
 

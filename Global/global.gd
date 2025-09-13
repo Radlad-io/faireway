@@ -1,5 +1,6 @@
 extends Node
 
+var verbose: bool = true
 var game_controller : GameController
 const game_controller_scene = preload("res://Utilities/GameController/game_controller.tscn")
 

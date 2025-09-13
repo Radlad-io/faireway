@@ -2501,7 +2501,7 @@ texture = SubResource("CompressedTexture2D_74xu7")
 [node name="SceneTransport" parent="." instance=ExtResource("2_74xu7")]
 position = Vector2(593, 674)
 next_scene = "res://Scenes/Levels/Level01/level01.tscn"
-player_spawn_position = Vector2(185, 545)
+player_spawn_position = Vector2(185, 515)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTransport"]
 position = Vector2(-1, -2)

@@ -1,0 +1,24 @@
+[gd_resource type="AnimatedTexture" load_steps=7 format=3 uid="uid://dbwvovhm8fp8f"]
+
+[ext_resource type="Texture2D" uid="uid://ce7ugg2olgmn3" path="res://Scenes/Splash/art/animated6.png" id="1_wduv0"]
+[ext_resource type="Texture2D" uid="uid://c2uv563ara8xj" path="res://Scenes/Splash/art/animated5.png" id="2_612nh"]
+[ext_resource type="Texture2D" uid="uid://dlyfg8ujr32fs" path="res://Scenes/Splash/art/animated4.png" id="3_i1ar4"]
+[ext_resource type="Texture2D" uid="uid://b764m78hsuj1o" path="res://Scenes/Splash/art/animated3.png" id="4_bkvw8"]
+[ext_resource type="Texture2D" uid="uid://0bjh3lu1a6f5" path="res://Scenes/Splash/art/animated2.png" id="5_qm824"]
+[ext_resource type="Texture2D" uid="uid://cgarkawpn7fhl" path="res://Scenes/Splash/art/animated1.png" id="6_bn7ne"]
+
+[resource]
+frames = 6
+one_shot = true
+frame_0/texture = ExtResource("1_wduv0")
+frame_0/duration = 0.25
+frame_1/texture = ExtResource("2_612nh")
+frame_1/duration = 0.25
+frame_2/texture = ExtResource("3_i1ar4")
+frame_2/duration = 0.25
+frame_3/texture = ExtResource("4_bkvw8")
+frame_3/duration = 0.25
+frame_4/texture = ExtResource("5_qm824")
+frame_4/duration = 0.25
+frame_5/texture = ExtResource("6_bn7ne")
+frame_5/duration = 0.25
